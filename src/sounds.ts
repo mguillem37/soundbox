@@ -49,6 +49,7 @@ export const SOUND_CATALOG: readonly SoundDefinition[] = Object.freeze([
     name: 'Nuit paisible',
     description: 'Une nappe grave et feutrée.',
     file: './assets/audio/nuit.wav',
+    image: './assets/images/nuilt_tranquille.jpg',
     category: 'atmosphere',
     phase: 'nuit',
     loop: true,

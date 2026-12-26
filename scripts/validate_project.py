@@ -92,8 +92,14 @@ def validate_audio_and_catalog() -> None:
 
     image_references = re.findall(r"image: '([^']+)'", catalog)
     role_count = len(re.findall(r"role: '([^']+)'", catalog))
+    role_blocks = [
+        block
+        for block in re.findall(r"  \{[\s\S]*?\n  \}", catalog)
+        if re.search(r"role: '", block)
+    ]
     check(
-        len(image_references) == role_count,
+        len(role_blocks) == role_count
+        and all(re.search(r"image: '", block) for block in role_blocks),
         "Chaque rôle doit avoir une carte image.",
     )
     check(len(set(image_references)) == len(image_references), "Des cartes sont dupliquées.")
@@ -196,6 +202,7 @@ def validate_http() -> None:
             "/assets/audio/nuit.wav",
             "/assets/audio/werewolf-howl-sound.mp3",
             "/assets/images/lg.jpg",
+            "/assets/images/nuilt_tranquille.jpg",
         )
         for reference in references:
             with urlopen(f"http://127.0.0.1:{port}{reference}", timeout=5) as response:
@@ -224,7 +231,7 @@ def main() -> int:
         return 1
 
     print(
-        "Validation réussie : build Vite, 12 sons audio, cartes de rôles, icônes, "
+        "Validation réussie : build Vite, 12 sons audio, images de sons, icônes, "
         "manifeste, PWA et HTTP local."
     )
     return 0

@@ -35,7 +35,7 @@ src/audio.ts               Moteur Web Audio API typé
 src/sounds.ts              Source de vérité du catalogue des sons
 src/styles.css             Thème sombre et mise en page responsive
 public/assets/audio/       Sons audio (WAV/MP3) utilisés par l’application
-public/assets/images/      Cartes des rôles utilisées par l’interface
+public/assets/images/      Illustrations des sons et rôles
 public/assets/icons/       Icônes PWA et favicon
 dist/                      Build de production généré
 scripts/generate_assets.py Génération des sons et icônes de démonstration
@@ -48,13 +48,14 @@ comme anciennes versions mais **ne sont plus référencés par Vite**. Les fichi
 Les imports entre fichiers TypeScript doivent utiliser l’extension explicite `.ts`
 (par exemple `./app.ts`) pour empêcher Vite de résoudre les anciens fichiers `.js`.
 
-## Cartes des rôles
+## Images des sons
 
 - Le catalogue typé `src/sounds.ts` référence chaque image avec la propriété `image` ;
-  `src/app.ts` affiche cette image dans la carte du rôle et `src/styles.css` gère son
+  `src/app.ts` affiche cette image dans la carte du son et `src/styles.css` gère son
   rendu responsive.
-- Associations actuelles : `loup-garou` → `lg.jpg` (nom approximatif), `voyante` →
+- Associations de rôles : `loup-garou` → `lg.jpg` (nom approximatif), `voyante` →
   `voyante.jpg`, `sorciere` → `sorciere.jpg` et `cupidon` → `cupidon.jpg`.
+- L’ambiance `nuit` utilise `nuilt_tranquille.jpg`.
 - Les images sont dans `public/assets/images/` et les patterns Workbox doivent inclure
   les extensions `jpg` et `jpeg` pour les précacher hors ligne.
 

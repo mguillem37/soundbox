@@ -48,9 +48,10 @@ les JS, CSS, images (notamment les cartes JPG des rôles) et formats audio WAV/M
 au precache Workbox ;
 il n’y a pas de liste `APP_SHELL` à maintenir manuellement.
 
-Les cartes des rôles sont référencées par la propriété `image` dans `src/sounds.ts`.
+Les images des sons sont référencées par la propriété `image` dans `src/sounds.ts`.
 La carte du Loup-garou utilise `assets/images/lg.jpg`, correspondance approximative
-validée avec le fichier fourni.
+validée avec le fichier fourni. L’ambiance **Nuit paisible** utilise
+`assets/images/nuilt_tranquille.jpg`.
 
 Pour régénérer les sons et icônes de démonstration :
 
@@ -66,7 +67,7 @@ python scripts/validate_project.py
 ```
 
 Le validateur Python utilise uniquement la bibliothèque standard. Il contrôle le
-dossier `dist/` : HTML compilé, 12 sons audio (WAV et MP3), cartes de rôles dans le
+dossier `dist/` : HTML compilé, 12 sons audio (WAV et MP3), images de sons dans le
 bundle et le precache,
 icônes PNG, manifeste généré et chargement HTTP local.
 
