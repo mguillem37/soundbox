@@ -6,6 +6,67 @@ signatures de rôles et signaux d’événements pendant une partie.
 Technologies : **Vite, TypeScript strict, HTML/CSS et Web Audio API**. La PWA et le
 service worker sont générés pendant le build avec `vite-plugin-pwa`.
 
+## Prérequis sur PC Windows
+
+### Node.js et npm
+
+Installe la version **LTS** de Node.js depuis <https://nodejs.org/> en conservant les
+options par défaut. Node.js installe également npm.
+
+Vérifie les installations dans Git Bash :
+
+```bash
+node --version
+npm --version
+```
+
+### Git Bash
+
+Installe **Git for Windows** depuis <https://git-scm.com/download/win>, puis lance
+**Git Bash** depuis le menu Démarrer. Vérifie les installations :
+
+```bash
+git --version
+bash --version
+```
+
+Utilise Git Bash pour exécuter les commandes du projet.
+
+### Mistral Vibe en local
+
+Mistral Vibe est un agent de développement en ligne de commande. Sur Windows, la
+méthode officielle utilise `uv` et Python 3.14. Ouvre **PowerShell** et installe `uv` :
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Ouvre ensuite un nouveau terminal et installe Mistral Vibe :
+
+```powershell
+uv tool install --python 3.14 mistral-vibe
+```
+
+Si la commande `vibe` n'est pas reconnue, exécute :
+
+```powershell
+uv tool update-shell
+```
+
+puis rouvre le terminal. Vérifie l'installation et lance Vibe depuis le dossier du projet :
+
+```powershell
+vibe --version
+vibe
+```
+
+Connecte-toi ensuite avec ton compte Mistral ou une clé API. Documentation officielle :
+<https://github.com/mistralai/mistral-vibe>.
+
+> Mistral Vibe est un outil de développement facultatif : il n'est pas nécessaire pour
+> exécuter la soundbox. Les commandes du projet nécessitent Node.js, npm et, pour la
+> validation, Python 3.
+
 ## Installation et lancement
 
 Node.js et npm sont nécessaires.
