@@ -10,23 +10,41 @@ service worker sont générés pendant le build avec `vite-plugin-pwa`.
 
 ### Node.js et npm
 
-Installe la version **LTS** de Node.js depuis <https://nodejs.org/> en conservant les
-options par défaut. Node.js installe également npm.
+Ouvre **PowerShell** et installe la version **LTS** de Node.js avec `winget` :
 
-Vérifie les installations dans Git Bash :
+```powershell
+winget install --id OpenJS.NodeJS.LTS --exact
+```
 
-```bash
+Le package installe également npm. Ferme puis rouvre PowerShell, puis vérifie les
+installations :
+
+```powershell
 node --version
 npm --version
 ```
 
+Si `winget` n'est pas reconnu, installe d'abord l'extension **App Installer** depuis le
+Microsoft Store, puis recommence.
+
 ### Git Bash
 
-Installe **Git for Windows** depuis <https://git-scm.com/download/win>, puis lance
-**Git Bash** depuis le menu Démarrer. Vérifie les installations :
+Dans **PowerShell**, installe **Git for Windows** avec `winget` :
+
+```powershell
+winget install --id Git.Git --exact
+```
+
+Ferme puis rouvre PowerShell. Le package Git for Windows comprend également **Git Bash**,
+que tu peux lancer depuis le menu Démarrer. Vérifie Git dans PowerShell :
+
+```powershell
+git --version
+```
+
+Puis vérifie Git Bash depuis Git Bash :
 
 ```bash
-git --version
 bash --version
 ```
 
