@@ -1,0 +1,110 @@
+# Soundbox — Loups-Garous de Thiercelieux
+
+Prototype de soundbox responsive et installable (PWA) pour jouer des ambiances,
+signatures de rôles et signaux d’événements pendant une partie.
+
+Technologies : **Vite, TypeScript strict, HTML/CSS et Web Audio API**. La PWA et le
+service worker sont générés pendant le build avec `vite-plugin-pwa`.
+
+## Installation et lancement
+
+Node.js et npm sont nécessaires.
+
+```bash
+npm install
+npm run dev
+```
+
+Ouvre l’URL indiquée par Vite, généralement <http://localhost:5173>.
+
+Autres commandes :
+
+```bash
+npm run typecheck   # Vérification TypeScript strict
+npm run build       # Typecheck + build de production dans dist/
+npm run preview     # Prévisualise le build de production
+npm test            # Typecheck + build
+```
+
+## Utiliser la soundbox
+
+1. Touche **Activer le son** : cette interaction débloque l’audio sur mobile.
+2. Attends le préchargement des 12 sons de démonstration.
+3. Choisis une ambiance en boucle, un rôle ou un événement.
+4. Touche à nouveau un bouton actif pour l’arrêter, ou utilise **Tout arrêter**.
+5. Règle le volume général ou active le muet. Les réglages sont conservés localement.
+
+## Personnaliser les sons
+
+Les WAV de démonstration présents dans `public/assets/audio/` sont des créations
+synthétiques, sans licence externe. Le hurlement du Loup-garou est un MP3 SoundDino.
+Pour utiliser tes propres sons :
+
+- remplace les fichiers en conservant leurs noms, ou
+- modifie le catalogue typé `src/sounds.ts` et les chemins correspondants.
+
+Les fichiers de `public/` sont copiés dans `dist/`. Le plugin PWA ajoute automatiquement
+les JS, CSS, images (notamment les cartes JPG des rôles) et formats audio WAV/MP3
+au precache Workbox ;
+il n’y a pas de liste `APP_SHELL` à maintenir manuellement.
+
+Les cartes des rôles sont référencées par la propriété `image` dans `src/sounds.ts`.
+La carte du Loup-garou utilise `assets/images/lg.jpg`, correspondance approximative
+validée avec le fichier fourni.
+
+Pour régénérer les sons et icônes de démonstration :
+
+```bash
+python scripts/generate_assets.py
+```
+
+## Valider le build
+
+```bash
+npm run build
+python scripts/validate_project.py
+```
+
+Le validateur Python utilise uniquement la bibliothèque standard. Il contrôle le
+dossier `dist/` : HTML compilé, 12 sons audio (WAV et MP3), cartes de rôles dans le
+bundle et le precache,
+icônes PNG, manifeste généré et chargement HTTP local.
+
+## Installer sur le téléphone
+
+La PWA doit être servie en **HTTPS** pour être installée sur un téléphone (localhost
+est une exception pour les tests locaux). Après mise en ligne :
+
+- **Android / Chrome :** menu ⋮ → « Installer l’application » ou « Ajouter à
+  l’écran d’accueil » ;
+- **iPhone / Safari :** Partager → « Sur l’écran d’accueil ».
+
+La première visite en ligne est nécessaire pour que le service worker mette en cache
+la page et les sons. La lecture en arrière-plan avec l’écran verrouillé dépend des
+limitations de chaque navigateur.
+
+## Structure
+
+```text
+index.html                  Interface principale
+vite.config.ts              Configuration Vite et PWA
+tsconfig.json               Configuration TypeScript strict
+package.json                Scripts npm et dépendances
+src/main.ts                 Point d’entrée Vite
+src/app.ts                  Rendu, interactions, réglages et installation
+src/audio.ts                Moteur Web Audio API typé
+src/sounds.ts               Catalogue des sons, phases, rôles et événements
+src/styles.css              Thème sombre et mise en page responsive
+public/assets/              Sons audio (WAV/MP3), cartes et icônes copiés dans le build
+dist/                       Build de production généré
+scripts/                    Génération des assets et validation du build
+```
+
+## Limites du prototype
+
+- Les sons de démonstration sont synthétiques, sauf le hurlement du Loup-garou,
+  qui est un MP3 SoundDino.
+- Le test sur un téléphone réel reste nécessaire pour la latence, Safari/iOS et le
+  comportement lorsque l’écran est verrouillé.
+- La publication sur un hébergeur statique reste à effectuer depuis `dist/` vers
+  l’URL de ton choix.
