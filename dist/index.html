@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <meta
+      name="description"
+      content="Soundbox pour Loups-Garous de Thiercelieux : ambiances, rôles et événements sonores."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Soundbox" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+    <title>Soundbox · Loups-Garous de Thiercelieux</title>
+    <script type="module" crossorigin src="/assets/index-DPBqz62F.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B7htau04.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Soundbox, accueil">
+          <span class="brand-mark" aria-hidden="true">♪</span>
+          <span class="brand-copy">
+            <span class="eyebrow">LOUPS-GAROUS DE THIERCELEUX</span>
+            <span class="brand-name">Soundbox</span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <span class="demo-badge">Prototype démo</span>
+          <button class="button button-small" id="install-button" type="button" hidden>
+            Installer
+          </button>
+          <button
+            class="icon-button"
+            id="help-button"
+            type="button"
+            aria-label="Aide et installation"
+            title="Aide et installation"
+          >
+            ?
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">LA BANDE-SON DE TA PARTIE</p>
+          <h1 id="page-title">Donne vie à chaque moment.</h1>
+          <p class="intro-copy">
+            Active les ambiances, les rôles et les événements en un geste. Une soundbox
+            simple, pensée pour le jeu et le téléphone.
+          </p>
+        </section>
+
+        <section class="control-panel" aria-labelledby="audio-controls-title">
+          <div class="audio-status">
+            <span class="status-indicator" id="status-indicator" aria-hidden="true"></span>
+            <div>
+              <h2 id="audio-controls-title">Contrôle audio</h2>
+              <p id="status-title">Audio non activé</p>
+              <p class="status-detail" id="status-detail">
+                Touche « Activer le son » pour débloquer l’audio sur ton appareil.
+              </p>
+            </div>
+          </div>
+
+          <div class="control-actions">
+            <button class="button button-primary" id="enable-audio" type="button">
+              <span aria-hidden="true">▶</span> Activer le son
+            </button>
+            <button class="button button-secondary" id="stop-all" type="button" disabled>
+              Tout arrêter
+            </button>
+          </div>
+
+          <div class="mix-controls">
+            <div class="volume-control">
+              <div class="control-label">
+                <label for="volume">Volume général</label>
+                <output id="volume-value" for="volume">70 %</output>
+              </div>
+              <input id="volume" type="range" min="0" max="100" value="70" step="1" />
+            </div>
+            <button
+              class="button button-secondary"
+              id="mute-button"
+              type="button"
+              aria-pressed="false"
+            >
+              Muet
+            </button>
+          </div>
+        </section>
+
+        <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="now-playing" aria-labelledby="now-playing-title">
+          <div>
+            <p class="section-kicker">EN COURS</p>
+            <h2 id="now-playing-title">Aucun son en cours</h2>
+          </div>
+          <p id="now-playing-detail">Choisis une ambiance, un rôle ou un événement.</p>
+        </section>
+
+        <div class="sections-intro">
+          <div>
+            <p class="section-kicker">TA SOUNDBOX</p>
+            <h2>Choisis ton prochain son</h2>
+          </div>
+          <span class="sound-count">12 sons de démo</span>
+        </div>
+
+        <section class="sound-section" aria-labelledby="atmosphere-title">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">◐</span>
+            <div>
+              <h2 id="atmosphere-title">Atmosphère</h2>
+              <p>Des ambiances en boucle pour changer le décor.</p>
+            </div>
+          </div>
+          <div class="sound-grid" data-grid="atmosphere"></div>
+        </section>
+
+        <section class="sound-section" aria-labelledby="role-title">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">♙</span>
+            <div>
+              <h2 id="role-title">Rôles</h2>
+              <p>Une signature sonore pour chaque personnage.</p>
+            </div>
+          </div>
+          <div class="sound-grid" data-grid="role"></div>
+        </section>
+
+        <section class="sound-section" aria-labelledby="event-title">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">✦</span>
+            <div>
+              <h2 id="event-title">Événements</h2>
+              <p>Les moments forts de la partie.</p>
+            </div>
+          </div>
+          <div class="sound-grid" data-grid="event"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Soundbox · Prototype local, sans compte ni backend.</p>
+        <p>Les sons actuels sont des créations de démonstration.</p>
+      </footer>
+    </div>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <form method="dialog" class="dialog-close-form">
+        <button class="icon-button" aria-label="Fermer l’aide" title="Fermer">×</button>
+      </form>
+      <p class="section-kicker">BESOIN D’AIDE</p>
+      <h2 id="help-title">Installer Soundbox sur ton téléphone</h2>
+      <ol>
+        <li><strong>Android / Chrome :</strong> ouvre le menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li>
+        <li><strong>iPhone / Safari :</strong> touche Partager, puis « Sur l’écran d’accueil ».</li>
+        <li>Ouvre ensuite Soundbox depuis l’écran d’accueil et active le son.</li>
+      </ol>
+      <p>
+        Pour utiliser la PWA hors ligne, visite d’abord la page en ligne une fois. La
+        lecture en arrière-plan avec l’écran verrouillé dépend des limitations du navigateur.
+      </p>
+      <form method="dialog">
+        <button class="button button-primary">Compris</button>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="noscript-message">JavaScript est nécessaire pour faire fonctionner la soundbox.</p>
+    </noscript>
+  </body>
+</html>
