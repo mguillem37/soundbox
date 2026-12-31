@@ -5,10 +5,7 @@ export default defineConfig({
   plugins: [
     VitePWA({
       injectRegister: false,
-      includeAssets: [
-        'assets/icons/favicon.svg',
-        'assets/icons/apple-touch-icon.png',
-      ],
+      includeManifestIcons: false,
       manifest: {
         id: './',
         name: 'Soundbox · Loups-Garous de Thiercelieux',
@@ -38,7 +35,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,jpg,jpeg,svg,wav,mp3,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,jpg,jpeg,svg,wav,mp3}'],
+        globIgnores: ['assets/audio/backgrounds/**'],
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        dontCacheBustURLsMatching: /^assets\/.*\.(?:js|css)$/,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
       },

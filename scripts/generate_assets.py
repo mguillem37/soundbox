@@ -18,6 +18,36 @@ AUDIO_DIR = ROOT / "public" / "assets" / "audio"
 ICON_DIR = ROOT / "public" / "assets" / "icons"
 RATE = 22_050
 
+ROLE_SOUNDS: dict[str, tuple[float, list[float], str]] = {
+    "ancien": (1.5, [82.41, 123.47, 164.81], "pad"),
+    "ange": (1.5, [523.25, 659.25, 783.99, 1046.5], "chime"),
+    "bouc": (1.5, [130.81, 196.0], "pulse"),
+    "chasseur": (1.5, [392.0, 523.25], "sweep"),
+    "chevalier": (1.5, [196.0, 293.66, 392.0], "arpeggio"),
+    "chienloup": (1.5, [92.5, 138.59], "growl"),
+    "comedien": (1.5, [440.0, 554.37, 659.25], "arpeggio"),
+    "corbeau": (1.5, [170.0, 255.0], "growl"),
+    "enfant": (1.5, [330.0, 440.0, 550.0], "chime"),
+    "flute": (1.5, [587.33, 739.99, 880.0], "arpeggio"),
+    "freres": (1.5, [220.0, 277.18, 329.63], "pad"),
+    "gitane": (1.5, [311.13, 466.16, 622.25], "chime"),
+    "gml": (1.5, [65.41, 98.0, 130.81], "growl"),
+    "idiot": (1.5, [240.0, 320.0, 480.0], "pulse"),
+    "infect": (1.5, [75.0, 112.5, 150.0], "growl"),
+    "juge": (1.5, [180.0, 270.0, 360.0], "pulse"),
+    "loupblanc": (1.5, [87.31, 130.81, 174.61], "growl"),
+    "montreur": (1.5, [103.83, 155.56, 207.65], "pad"),
+    "petitefille": (1.5, [659.25, 830.61, 987.77], "chime"),
+    "renard": (1.5, [349.23, 466.16, 698.46], "sweep"),
+    "salvateur": (1.5, [261.63, 392.0, 523.25], "pad"),
+    "sectaire": (1.5, [146.83, 220.0, 293.66], "pulse"),
+    "servante": (1.5, [293.66, 440.0, 587.33], "chime"),
+    "soeurs": (1.5, [246.94, 369.99, 493.88], "pad"),
+    "villageois": (1.5, [196.0, 246.94, 293.66], "pad"),
+    "villvill": (1.5, [196.0, 246.94, 293.66, 392.0], "chime"),
+    "voleur": (1.5, [277.18, 415.3, 554.37], "sweep"),
+}
+
 
 def write_wav(name: str, duration: float, frequencies: list[float], kind: str) -> None:
     """Créé un court WAV mono 16 bits avec une enveloppe anti-clic."""
@@ -159,6 +189,7 @@ def main() -> None:
         "defaite": (2.0, [220.0, 174.61, 130.81], "arpeggio"),
         "changement-phase": (1.0, [440.0, 659.25], "chime"),
     }
+    sounds.update(ROLE_SOUNDS)
     for name, (duration, frequencies, kind) in sounds.items():
         write_wav(name, duration, frequencies, kind)
 

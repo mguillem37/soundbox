@@ -6,17 +6,16 @@
     <meta name="theme-color" content="#101827" />
     <meta
       name="description"
-      content="Soundbox pour Loups-Garous de Thiercelieux : ambiances, rôles et événements sonores."
+      content="Soundbox pour Loups-Garous de Thiercelieux : ambiances, rôles, événements sonores et fins de partie."
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Soundbox" />
-    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
     <title>Soundbox · Loups-Garous de Thiercelieux</title>
-    <script type="module" crossorigin src="/assets/index-DPBqz62F.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-B7htau04.css">
+    <script type="module" crossorigin src="/assets/index-DlfIm9CM.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CluPN9K1.css">
   <link rel="manifest" href="/manifest.webmanifest"></head>
   <body>
     <div class="app-shell">
@@ -50,7 +49,7 @@
           <p class="eyebrow">LA BANDE-SON DE TA PARTIE</p>
           <h1 id="page-title">Donne vie à chaque moment.</h1>
           <p class="intro-copy">
-            Active les ambiances, les rôles et les événements en un geste. Une soundbox
+            Active les ambiances, les rôles, les événements et les fins de partie en un geste. Une soundbox
             simple, pensée pour le jeu et le téléphone.
           </p>
         </section>
@@ -102,7 +101,7 @@
             <p class="section-kicker">EN COURS</p>
             <h2 id="now-playing-title">Aucun son en cours</h2>
           </div>
-          <p id="now-playing-detail">Choisis une ambiance, un rôle ou un événement.</p>
+          <p id="now-playing-detail">Choisis une ambiance, un rôle, un événement ou une fin de partie.</p>
         </section>
 
         <div class="sections-intro">
@@ -110,7 +109,7 @@
             <p class="section-kicker">TA SOUNDBOX</p>
             <h2>Choisis ton prochain son</h2>
           </div>
-          <span class="sound-count">12 sons de démo</span>
+          <span class="sound-count">44 sons</span>
         </div>
 
         <section class="sound-section" aria-labelledby="atmosphere-title">
@@ -140,16 +139,28 @@
             <span class="section-icon" aria-hidden="true">✦</span>
             <div>
               <h2 id="event-title">Événements</h2>
-              <p>Les moments forts de la partie.</p>
+              <p>Les moments forts, avec retour du fond après l’effet.</p>
             </div>
           </div>
           <div class="sound-grid" data-grid="event"></div>
+        </section>
+
+        <section class="sound-section ending-section" aria-labelledby="ending-title">
+          <div class="section-heading ending-heading">
+            <span class="section-icon" aria-hidden="true">◆</span>
+            <div>
+              <p class="section-kicker">POUR CONCLURE</p>
+              <h2 id="ending-title">Fin de partie</h2>
+              <p>Deux issues exclusives, sans retour de la musique de fond.</p>
+            </div>
+          </div>
+          <div class="sound-grid ending-grid" data-grid="ending"></div>
         </section>
       </main>
 
       <footer class="site-footer">
         <p>Soundbox · Prototype local, sans compte ni backend.</p>
-        <p>Les sons actuels sont des créations de démonstration.</p>
+        <p>Effets de démonstration et musiques ajoutées localement.</p>
       </footer>
     </div>
 
